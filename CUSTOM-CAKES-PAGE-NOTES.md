@@ -1,0 +1,1 @@
+The latest uploaded archive contained Markdown notes in custom-cakes.html instead of a page. The page has been restored from the earlier full Custom Cake Studio version. The original note file is retained here for reference.

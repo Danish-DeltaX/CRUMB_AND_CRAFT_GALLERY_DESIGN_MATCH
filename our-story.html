@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#f8eee8" name="theme-color"/>
+<meta content="CRUMB &amp; CRAFT — handcrafted cakes, pastries and beautiful moments." name="description"/>
+<title>CRUMB &amp; CRAFT — Baked Happiness</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<style>
+
+    /* STAGE 2.5 — OUR STORY ONLY. All selectors are scoped to this page's main story canvas. */
+    body[data-page="story"] .story-v2 {
+      --sv-ink:#35170f; --sv-cocoa:#4b2114; --sv-terra:#b85a3a;
+      --sv-muted:#715448; --sv-line:rgba(126,73,48,.22); --sv-paper:rgba(255,247,239,.82);
+      width:min(1380px,calc(100% - 64px)); margin:0 auto; color:var(--sv-ink);
+      overflow:clip;
+    }
+    body[data-page="story"] .story-v2 * { box-sizing:border-box; }
+    body[data-page="story"] .sv-kicker {
+      display:flex; align-items:center; gap:12px; color:#71351f; font:700 10px/1.3 "DM Sans",sans-serif;
+      letter-spacing:.22em; text-transform:uppercase; margin:0 0 15px;
+    }
+    body[data-page="story"] .sv-kicker:after { content:""; width:34px; height:1px; background:#b77a5e; }
+    body[data-page="story"] .sv-heading {
+      margin:0; color:var(--sv-ink); font:600 clamp(34px,3.5vw,49px)/1.08 "Playfair Display",Georgia,serif;
+      letter-spacing:-.045em;
+    }
+    body[data-page="story"] .sv-heading em { color:var(--sv-terra); font-weight:500; }
+    body[data-page="story"] .sv-copy { color:#594035; font:400 14px/1.65 "DM Sans",sans-serif; }
+    body[data-page="story"] .sv-hero {
+      min-height:320px; display:grid; grid-template-columns:1fr .92fr; align-items:center;
+      gap:5%; padding:30px 5% 25px; position:relative; isolation:isolate;
+    }
+    body[data-page="story"] .sv-hero-copy { position:relative; z-index:2; max-width:520px; }
+    body[data-page="story"] .sv-hero .sv-heading { font-size:clamp(42px,4.4vw,62px); line-height:1.02; }
+    body[data-page="story"] .sv-hero .sv-copy { max-width:390px; margin:17px 0 20px; }
+    body[data-page="story"] .sv-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    body[data-page="story"] .sv-btn {
+      min-height:42px; display:inline-flex; align-items:center; justify-content:center; gap:12px;
+      padding:0 22px; border:1px solid #5a2a19; border-radius:999px; color:#fff8f1; background:#4a2012;
+      font:700 11px "DM Sans",sans-serif; transition:transform .25s,background .25s,box-shadow .25s;
+    }
+    body[data-page="story"] .sv-btn:hover { transform:translateY(-2px); background:#8e452c; box-shadow:0 9px 20px #51281922; }
+    body[data-page="story"] .sv-btn-light { background:rgba(255,249,243,.48); color:#452115; border-color:#9d6a50; }
+    body[data-page="story"] .sv-btn-light:hover { color:white; }
+    body[data-page="story"] .sv-hero-art { min-height:280px; position:relative; display:grid; place-items:center; }
+    body[data-page="story"] .sv-hero-art:before {
+      content:""; position:absolute; width:min(78%,390px); aspect-ratio:1; border-radius:50%;
+      background:radial-gradient(circle,rgba(255,231,210,.82),rgba(238,196,165,.3) 68%,transparent 70%);
+    }
+    body[data-page="story"] .sv-hero-art img {
+      position:relative; z-index:1; width:min(100%,490px); height:300px; object-fit:contain;
+      filter:drop-shadow(0 18px 18px rgba(75,35,18,.18)); transition:transform .7s cubic-bezier(.2,.7,.2,1);
+    }
+    body[data-page="story"] .sv-hero-art:hover img { transform:translateY(-5px) scale(1.025); }
+    body[data-page="story"] .sv-scroll-cue {
+      position:absolute; z-index:3; left:50%; bottom:-20px; transform:translateX(-50%);
+      display:flex; align-items:center; gap:10px; padding:10px 17px; border:1px solid #d9bba7;
+      border-radius:999px; background:rgba(255,247,239,.82); color:#624234; font-size:10px; white-space:nowrap;
+    }
+    body[data-page="story"] .sv-scroll-cue span { font-size:19px; }
+    body[data-page="story"] .sv-beginning {
+      padding:68px 2% 38px; display:grid; grid-template-columns:1fr 1fr; gap:7%; align-items:center;
+    }
+    body[data-page="story"] .sv-storefront {
+      min-height:270px; overflow:hidden; border-radius:48% 52% 45% 55% / 48% 44% 56% 52%;
+      box-shadow:0 16px 32px rgba(81,43,26,.13); border:5px solid rgba(255,249,242,.8);
+    }
+    body[data-page="story"] .sv-storefront img { width:100%; height:300px; display:block; object-fit:cover; transition:transform .7s; }
+    body[data-page="story"] .sv-storefront:hover img { transform:scale(1.04); }
+    body[data-page="story"] .sv-beginning-copy { position:relative; padding:12px 5% 12px 0; }
+    body[data-page="story"] .sv-beginning-copy .sv-heading { max-width:560px; }
+    body[data-page="story"] .sv-beginning-copy .sv-copy { max-width:550px; margin:16px 0 0; }
+    body[data-page="story"] .sv-house-mark {
+      position:absolute; right:0; bottom:-16px; width:120px; opacity:.72; color:#a96c50; pointer-events:none;
+    }
+    body[data-page="story"] .sv-philosophy { padding:24px 2% 42px; text-align:center; }
+    body[data-page="story"] .sv-philosophy .sv-kicker { justify-content:center; }
+    body[data-page="story"] .sv-philosophy-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:22px;
+    }
+    body[data-page="story"] .sv-value-card {
+      min-height:105px; padding:18px 16px; border:1px solid rgba(156,104,76,.2); border-radius:17px;
+      background:rgba(255,249,244,.53); box-shadow:0 8px 20px rgba(90,47,28,.035);
+      transition:transform .3s,box-shadow .3s,border-color .3s;
+    }
+    body[data-page="story"] .sv-value-card:nth-child(2) { background:rgba(248,222,204,.64); }
+    body[data-page="story"] .sv-value-card:hover { transform:translateY(-5px); box-shadow:0 14px 26px rgba(90,47,28,.1); border-color:#c78d6d; }
+    body[data-page="story"] .sv-value-icon { display:block; color:#7c3d27; font-size:25px; line-height:1; margin-bottom:9px; }
+    body[data-page="story"] .sv-value-card b { display:block; font:700 13px "DM Sans",sans-serif; }
+    body[data-page="story"] .sv-value-card p { margin:6px 0 0; color:#6b5044; font-size:11px; }
+    body[data-page="story"] .sv-timeline { padding:14px 0 54px; }
+    body[data-page="story"] .sv-timeline-head { text-align:center; }
+    body[data-page="story"] .sv-timeline-head .sv-kicker { justify-content:center; }
+    body[data-page="story"] .sv-timeline-track { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:24px; }
+    body[data-page="story"] .sv-timeline-track:before {
+      content:""; position:absolute; z-index:0; left:8%; right:8%; top:100px; height:2px;
+      background:linear-gradient(90deg,#d8b49b,#a95d3c); transform:scaleX(0); transform-origin:left;
+      transition:transform 1.5s cubic-bezier(.2,.7,.2,1);
+    }
+    body[data-page="story"] .sv-timeline.is-visible .sv-timeline-track:before { transform:scaleX(1); }
+    body[data-page="story"] .sv-milestone { position:relative; z-index:1; text-align:center; padding:0 7px; }
+    body[data-page="story"] .sv-milestone-photo {
+      width:124px; height:100px; margin:0 auto 0; overflow:hidden; border-radius:70px 70px 12px 12px;
+      border:4px solid rgba(255,249,241,.9); box-shadow:0 8px 18px rgba(81,43,26,.12);
+    }
+    body[data-page="story"] .sv-milestone-photo img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .55s; }
+    body[data-page="story"] .sv-milestone:hover .sv-milestone-photo img { transform:scale(1.08); }
+    body[data-page="story"] .sv-year {
+      display:inline-block; margin:0 auto 9px; padding:5px 16px; border-radius:999px; color:#fff5eb;
+      background:#5a2a1a; font:700 10px "DM Sans",sans-serif; box-shadow:0 4px 10px #4c241b22;
+    }
+    body[data-page="story"] .sv-milestone h3 { margin:0 0 5px; font:700 14px "DM Sans",sans-serif; }
+    body[data-page="story"] .sv-milestone p { max-width:210px; margin:0 auto; color:#694f43; font-size:11px; line-height:1.5; }
+    body[data-page="story"] .sv-history-note { margin:16px 0 0; text-align:center; color:#866b5e; font-size:10px; font-style:italic; }
+    body[data-page="story"] .sv-behind {
+      display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center; padding:18px 2% 38px;
+    }
+    body[data-page="story"] .sv-behind-photo { position:relative; min-height:260px; }
+    body[data-page="story"] .sv-behind-main {
+      width:100%; height:260px; object-fit:cover; display:block; border-radius:22px;
+      box-shadow:0 14px 28px rgba(76,39,24,.14); transition:transform .65s;
+    }
+    body[data-page="story"] .sv-behind-photo:hover .sv-behind-main { transform:scale(1.02); }
+    body[data-page="story"] .sv-polaroid {
+      position:absolute; right:-14px; bottom:-14px; width:120px; padding:6px 6px 19px;
+      background:#fffaf4; box-shadow:0 9px 20px #4b291b2b; transform:rotate(7deg);
+    }
+    body[data-page="story"] .sv-polaroid img { width:100%; height:82px; object-fit:cover; display:block; }
+    body[data-page="story"] .sv-behind-copy { padding:10px 5% 10px 0; }
+    body[data-page="story"] .sv-behind-copy .sv-heading { font-size:clamp(32px,3vw,43px); }
+    body[data-page="story"] .sv-behind-copy .sv-copy { margin:14px 0 0; max-width:440px; }
+    body[data-page="story"] .sv-closing {
+      display:grid; grid-template-columns:80px 1fr 1.2fr 48px; gap:20px; align-items:center;
+      width:94%; margin:0 auto 28px; padding:18px 28px; border-radius:999px;
+      background:rgba(248,220,202,.78); border:1px solid rgba(180,111,78,.2);
+    }
+    body[data-page="story"] .sv-closing-icon { color:#a65b3d; font-size:34px; text-align:center; }
+    body[data-page="story"] .sv-closing h2 { margin:0; font:600 clamp(22px,2.3vw,30px) "Playfair Display",Georgia,serif; }
+    body[data-page="story"] .sv-closing h2 em { color:var(--sv-terra); }
+    body[data-page="story"] .sv-closing p { margin:0; color:#62493d; font-size:12px; line-height:1.6; }
+    body[data-page="story"] .sv-closing-heart { color:#9b4c30; font-size:30px; text-align:center; }
+    body[data-page="story"] .sv-reveal { opacity:0; transform:translateY(20px); transition:opacity .75s ease,transform .75s ease; }
+    body[data-page="story"] .sv-reveal.sv-in { opacity:1; transform:none; }
+    body[data-page="story"] .sv-milestone:nth-child(2) { transition-delay:.1s; }
+    body[data-page="story"] .sv-milestone:nth-child(3) { transition-delay:.2s; }
+    body[data-page="story"] .sv-milestone:nth-child(4) { transition-delay:.3s; }
+    @media(max-width:900px) {
+      body[data-page="story"] .story-v2 { width:calc(100% - 42px); }
+      body[data-page="story"] .sv-hero { min-height:300px; padding-inline:2%; gap:2%; }
+      body[data-page="story"] .sv-hero-art img { height:260px; }
+      body[data-page="story"] .sv-beginning { gap:4%; }
+      body[data-page="story"] .sv-timeline-track { gap:8px; }
+      body[data-page="story"] .sv-milestone-photo { width:108px; height:90px; }
+      body[data-page="story"] .sv-timeline-track:before { top:90px; }
+      body[data-page="story"] .sv-polaroid { right:-5px; }
+    }
+    @media(max-width:650px) {
+      body[data-page="story"] .story-v2 { width:calc(100% - 28px); }
+      body[data-page="story"] .sv-hero { grid-template-columns:1fr; padding:30px 7% 18px; gap:0; }
+      body[data-page="story"] .sv-hero .sv-heading { font-size:clamp(40px,11vw,54px); }
+      body[data-page="story"] .sv-hero .sv-copy { margin:13px 0 17px; }
+      body[data-page="story"] .sv-hero-art { min-height:205px; margin-top:4px; }
+      body[data-page="story"] .sv-hero-art img { height:220px; }
+      body[data-page="story"] .sv-scroll-cue { bottom:-18px; font-size:9px; }
+      body[data-page="story"] .sv-beginning { grid-template-columns:1fr; padding:54px 2% 22px; gap:24px; }
+      body[data-page="story"] .sv-storefront img { height:235px; }
+      body[data-page="story"] .sv-beginning-copy { padding:0 3%; }
+      body[data-page="story"] .sv-house-mark { width:84px; opacity:.35; }
+      body[data-page="story"] .sv-philosophy { padding:22px 1% 32px; }
+      body[data-page="story"] .sv-philosophy-grid { grid-template-columns:1fr; gap:10px; margin-top:16px; }
+      body[data-page="story"] .sv-value-card { min-height:90px; padding:14px; }
+      body[data-page="story"] .sv-timeline { padding-bottom:34px; }
+      body[data-page="story"] .sv-timeline-track { grid-template-columns:1fr; gap:16px; margin-top:18px; padding-left:14px; }
+      body[data-page="story"] .sv-timeline-track:before {
+        left:65px; right:auto; top:30px; bottom:28px; width:2px; height:auto;
+        transform:scaleY(0); transform-origin:top;
+      }
+      body[data-page="story"] .sv-timeline.is-visible .sv-timeline-track:before { transform:scaleY(1); }
+      body[data-page="story"] .sv-milestone { display:grid; grid-template-columns:104px 1fr; column-gap:15px; text-align:left; align-items:center; padding:0; }
+      body[data-page="story"] .sv-milestone-photo { grid-row:span 3; width:96px; height:86px; margin:0; }
+      body[data-page="story"] .sv-year { justify-self:start; margin:0 0 4px; }
+      body[data-page="story"] .sv-milestone h3 { align-self:end; }
+      body[data-page="story"] .sv-milestone p { margin:3px 0 0; max-width:none; }
+      body[data-page="story"] .sv-behind { grid-template-columns:1fr; gap:25px; padding:8px 2% 28px; }
+      body[data-page="story"] .sv-behind-main { height:230px; }
+      body[data-page="story"] .sv-behind-copy { padding:0 3%; }
+      body[data-page="story"] .sv-closing {
+        width:100%; grid-template-columns:42px 1fr 28px; gap:10px; border-radius:22px; padding:16px;
+      }
+      body[data-page="story"] .sv-closing p { grid-column:2 / 3; }
+      body[data-page="story"] .sv-closing-heart { grid-column:3; grid-row:1 / span 2; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      body[data-page="story"] .sv-reveal { opacity:1; transform:none; transition:none; }
+      body[data-page="story"] .sv-timeline-track:before { transform:none !important; transition:none; }
+      body[data-page="story"] .sv-hero-art img,body[data-page="story"] .sv-btn,
+      body[data-page="story"] .sv-storefront img,body[data-page="story"] .sv-behind-main { transition:none; }
+    }
+
+  </style>
+<style>
+/* Stage 2.5 expansion — scoped exclusively to Our Story timeline and section rhythm */
+body[data-page="story"] .story-v2 .sv-beginning { padding-top: clamp(76px, 8vw, 118px); padding-bottom: clamp(46px, 5vw, 76px); }
+body[data-page="story"] .story-v2 .sv-philosophy { padding-top: clamp(42px, 5vw, 68px); padding-bottom: clamp(54px, 6vw, 82px); }
+body[data-page="story"] .story-v2 .sv-value-card { min-height: 132px; display:flex; flex-direction:column; justify-content:center; }
+body[data-page="story"] .story-v2 .sv-timeline { padding: clamp(38px, 5vw, 70px) 0 clamp(76px, 8vw, 112px); }
+body[data-page="story"] .story-v2 .sv-timeline-head { max-width: 760px; margin: 0 auto; padding: 0 18px; }
+body[data-page="story"] .story-v2 .sv-timeline-head .sv-heading { margin-bottom: 10px; }
+body[data-page="story"] .story-v2 .sv-timeline-intro { max-width: 620px; margin: 0 auto; color:#6b5044; font-size:clamp(14px,1.35vw,17px); line-height:1.65; }
+body[data-page="story"] .story-v2 .sv-timeline-track {
+  --sv-rail-width: 3px;
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);
+  grid-template-rows:repeat(4,minmax(260px,auto)); column-gap:0; row-gap:34px;
+  margin: clamp(42px,5vw,66px) auto 0; max-width:1160px; padding:0 12px;
+}
+body[data-page="story"] .story-v2 .sv-timeline-rail {
+  position:absolute; z-index:0; top:0; bottom:0; left:50%; width:var(--sv-rail-width);
+  transform:translateX(-50%); border-radius:999px; background:rgba(164,105,75,.2); overflow:hidden;
+}
+body[data-page="story"] .story-v2 .sv-timeline-progress {
+  position:absolute; inset:0 0 auto; display:block; height:0; width:100%; border-radius:inherit;
+  background:linear-gradient(180deg,#d9a15e 0%,#bd633e 58%,#8c3d26 100%);
+  box-shadow:0 0 12px rgba(190,91,51,.25); transition:height .08s linear;
+}
+body[data-page="story"] .story-v2 .sv-milestone {
+  position:relative; z-index:1; align-self:center; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:stretch; gap:0; min-height:238px; padding:12px; text-align:left;
+  border:1px solid rgba(163,111,82,.22); border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,250,244,.92),rgba(255,239,226,.84));
+  box-shadow:0 14px 32px rgba(81,43,26,.09); overflow:visible;
+  opacity:0; transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;
+}
+body[data-page="story"] .story-v2 .sv-milestone-left { grid-column:1; transform:translate3d(-34px,18px,0); }
+body[data-page="story"] .story-v2 .sv-milestone-right { grid-column:3; transform:translate3d(34px,18px,0); }
+body[data-page="story"] .story-v2 .sv-milestone.is-revealed { opacity:1; transform:translate3d(0,0,0); }
+body[data-page="story"] .story-v2 .sv-milestone:hover { border-color:rgba(188,106,66,.48); box-shadow:0 19px 38px rgba(81,43,26,.13); }
+body[data-page="story"] .story-v2 .sv-milestone-photo {
+  grid-row:1; grid-column:2; width:100%; height:100%; min-height:214px; margin:0; overflow:hidden;
+  border:4px solid rgba(255,255,255,.88); border-radius:20px; box-shadow:0 8px 20px rgba(81,43,26,.12);
+  clip-path:inset(8% 8% 8% 8% round 18px); transition:clip-path .85s cubic-bezier(.2,.7,.2,1),box-shadow .45s;
+}
+body[data-page="story"] .story-v2 .sv-milestone.is-revealed .sv-milestone-photo { clip-path:inset(0 0 0 0 round 16px); }
+body[data-page="story"] .story-v2 .sv-milestone-photo img { width:100%; height:100%; min-height:214px; object-fit:cover; display:block; transition:transform .75s cubic-bezier(.2,.7,.2,1); }
+body[data-page="story"] .story-v2 .sv-milestone:hover .sv-milestone-photo img { transform:scale(1.045); }
+body[data-page="story"] .story-v2 .sv-milestone-copy { grid-row:1; grid-column:1; display:flex; flex-direction:column; justify-content:center; padding:12px 16px; min-width:0; }
+body[data-page="story"] .story-v2 .sv-milestone-right .sv-milestone-photo { grid-column:1; }
+body[data-page="story"] .story-v2 .sv-milestone-right .sv-milestone-copy { grid-column:2; }
+body[data-page="story"] .story-v2 .sv-milestone-meta { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+body[data-page="story"] .story-v2 .sv-milestone-icon { color:#a84e2f; font-size:23px; line-height:1; }
+body[data-page="story"] .story-v2 .sv-year {
+  margin:0; padding:7px 18px; color:#6b3826; background:#f1dfcf; border:1px solid rgba(177,104,68,.25);
+  font:700 13px "DM Sans",sans-serif; transition:background .35s,color .35s,box-shadow .35s;
+}
+body[data-page="story"] .story-v2 .sv-milestone.is-reached .sv-year {
+  color:#fff8ef; background:#a94f30; box-shadow:0 0 0 4px rgba(203,119,75,.12),0 5px 14px rgba(137,61,36,.2);
+}
+body[data-page="story"] .story-v2 .sv-milestone h3 { margin:0 0 9px; color:#3b1d12; font:700 clamp(19px,2vw,25px) Georgia,serif; line-height:1.12; }
+body[data-page="story"] .story-v2 .sv-milestone p { max-width:250px; margin:0; color:#684d40; font-size:clamp(13px,1.15vw,15px); line-height:1.55; }
+body[data-page="story"] .story-v2 .sv-milestone-rule { width:42px; height:2px; margin-top:20px; background:#bd754d; transform:scaleX(.5); transform-origin:left; transition:transform .45s; }
+body[data-page="story"] .story-v2 .sv-milestone.is-reached .sv-milestone-rule { transform:scaleX(1); }
+body[data-page="story"] .story-v2 .sv-timeline-node {
+  position:absolute; z-index:3; top:50%; width:22px; height:22px; border-radius:50%;
+  background:#fff8ed; border:3px solid #c78b42; box-shadow:0 0 0 5px rgba(255,247,236,.86);
+  transform:translateY(-50%) scale(.92); transition:background .35s,border-color .35s,box-shadow .35s,transform .35s;
+}
+body[data-page="story"] .story-v2 .sv-milestone-left .sv-timeline-node { right:-53px; }
+body[data-page="story"] .story-v2 .sv-milestone-right .sv-timeline-node { left:-53px; }
+body[data-page="story"] .story-v2 .sv-milestone.is-reached .sv-timeline-node {
+  background:#bd5b36; border-color:#fff3df; box-shadow:0 0 0 5px rgba(255,247,236,.92),0 0 18px 7px rgba(207,111,59,.42);
+  transform:translateY(-50%) scale(1.08);
+}
+body[data-page="story"] .story-v2 .sv-history-note { margin:28px auto 0; max-width:650px; font-size:11px; line-height:1.6; }
+body[data-page="story"] .story-v2 .sv-behind { padding-top:clamp(46px,6vw,78px); padding-bottom:clamp(48px,6vw,80px); }
+body[data-page="story"] .story-v2 .sv-closing { margin-top:12px; margin-bottom:clamp(42px,5vw,70px); }
+@media (max-width: 900px) {
+  body[data-page="story"] .story-v2 .sv-timeline-track { grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr); grid-template-rows:repeat(4,minmax(220px,auto)); row-gap:28px; }
+  body[data-page="story"] .story-v2 .sv-milestone { min-height:210px; padding:9px; border-radius:22px; }
+  body[data-page="story"] .story-v2 .sv-milestone-copy { padding:8px 10px; }
+  body[data-page="story"] .story-v2 .sv-milestone-photo,.story-v2 .sv-milestone-photo img { min-height:190px; }
+  body[data-page="story"] .story-v2 .sv-milestone-left .sv-timeline-node { right:-43px; }
+  body[data-page="story"] .story-v2 .sv-milestone-right .sv-timeline-node { left:-43px; }
+}
+@media (max-width: 640px) {
+  body[data-page="story"] .story-v2 .sv-beginning { padding-top:52px; }
+  body[data-page="story"] .story-v2 .sv-philosophy-grid { grid-template-columns:1fr; gap:12px; }
+  body[data-page="story"] .story-v2 .sv-value-card { min-height:108px; }
+  body[data-page="story"] .story-v2 .sv-timeline { padding-top:44px; padding-bottom:64px; }
+  body[data-page="story"] .story-v2 .sv-timeline-head { text-align:left; padding-left:16px; }
+  body[data-page="story"] .story-v2 .sv-timeline-head .sv-kicker { justify-content:flex-start; }
+  body[data-page="story"] .story-v2 .sv-timeline-track {
+    display:grid; grid-template-columns:30px minmax(0,1fr); grid-template-rows:none; row-gap:22px;
+    margin-top:32px; padding:0 8px 0 4px;
+  }
+  body[data-page="story"] .story-v2 .sv-timeline-rail { left:15px; transform:translateX(-50%); }
+  body[data-page="story"] .story-v2 .sv-milestone,
+  body[data-page="story"] .story-v2 .sv-milestone-left,
+  body[data-page="story"] .story-v2 .sv-milestone-right {
+    grid-column:2; display:grid; grid-template-columns:minmax(0,1fr) 42%;
+    min-height:174px; padding:8px; border-radius:18px; transform:translate3d(0,16px,0);
+  }
+  body[data-page="story"] .story-v2 .sv-milestone.is-revealed { transform:translate3d(0,0,0); }
+  body[data-page="story"] .story-v2 .sv-milestone-photo,
+  body[data-page="story"] .story-v2 .sv-milestone-right .sv-milestone-photo { grid-column:2; min-height:158px; border-width:3px; border-radius:13px; }
+  body[data-page="story"] .story-v2 .sv-milestone-copy,
+  body[data-page="story"] .story-v2 .sv-milestone-right .sv-milestone-copy { grid-column:1; padding:6px 7px; }
+  body[data-page="story"] .story-v2 .sv-milestone-right .sv-milestone-photo { order:initial; }
+  body[data-page="story"] .story-v2 .sv-milestone-meta { gap:6px; margin-bottom:8px; }
+  body[data-page="story"] .story-v2 .sv-milestone-icon { font-size:17px; }
+  body[data-page="story"] .story-v2 .sv-year { font-size:11px; padding:5px 11px; }
+  body[data-page="story"] .story-v2 .sv-milestone h3 { font-size:17px; margin-bottom:6px; }
+  body[data-page="story"] .story-v2 .sv-milestone p { font-size:12px; line-height:1.4; }
+  body[data-page="story"] .story-v2 .sv-milestone-rule { margin-top:12px; }
+  body[data-page="story"] .story-v2 .sv-milestone-left .sv-timeline-node,
+  body[data-page="story"] .story-v2 .sv-milestone-right .sv-timeline-node { left:-23px; right:auto; width:17px; height:17px; border-width:2px; }
+  body[data-page="story"] .story-v2 .sv-history-note { padding:0 14px; text-align:left; }
+  body[data-page="story"] .story-v2 .sv-behind { padding-bottom:52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="story"] .story-v2 .sv-milestone,
+  body[data-page="story"] .story-v2 .sv-milestone-photo,
+  body[data-page="story"] .story-v2 .sv-milestone-photo img,
+  body[data-page="story"] .story-v2 .sv-timeline-progress,
+  body[data-page="story"] .story-v2 .sv-year { transition:none !important; }
+  body[data-page="story"] .story-v2 .sv-milestone { opacity:1 !important; transform:none !important; }
+  body[data-page="story"] .story-v2 .sv-timeline-progress { height:100% !important; }
+}
+</style><style>
+/* Stage 2.5 visual repair — Our Story only */
+body[data-page="story"] .story-v2 .sv-hero-art{min-height:340px}
+body[data-page="story"] .story-v2 .sv-hero-art img{width:min(100%,500px);height:340px;object-fit:contain;border-radius:0;filter:drop-shadow(0 20px 24px rgba(75,35,18,.18))}
+body[data-page="story"] .story-v2 .sv-timeline-track{grid-template-rows:repeat(4,minmax(248px,auto));row-gap:30px}
+body[data-page="story"] .story-v2 .sv-timeline-track>.sv-milestone:nth-of-type(1){grid-row:1}
+body[data-page="story"] .story-v2 .sv-timeline-track>.sv-milestone:nth-of-type(2){grid-row:2}
+body[data-page="story"] .story-v2 .sv-timeline-track>.sv-milestone:nth-of-type(3){grid-row:3}
+body[data-page="story"] .story-v2 .sv-timeline-track>.sv-milestone:nth-of-type(4){grid-row:4}
+body[data-page="story"] .story-v2 .sv-timeline-rail{top:4px;bottom:4px}
+body[data-page="story"] .story-v2 .sv-timeline-progress{transition:none}
+body[data-page="story"] .story-v2 .sv-milestone{opacity:1}
+body[data-page="story"] .story-v2 .sv-milestone.is-pending{opacity:0}
+body[data-page="story"] .story-v2 .sv-milestone.is-revealed{opacity:1}
+body[data-page="story"] .story-v2 .sv-behind{gap:clamp(28px,5vw,68px);padding-top:clamp(54px,7vw,88px);padding-bottom:clamp(54px,7vw,88px)}
+body[data-page="story"] .story-v2 .sv-behind-photo{min-height:300px}
+body[data-page="story"] .story-v2 .sv-behind-main{height:300px}
+body[data-page="story"] .story-v2 .sv-behind-copy{position:relative;z-index:2;padding:clamp(22px,3vw,38px);border:1px solid rgba(160,104,76,.18);border-radius:24px;background:linear-gradient(135deg,rgba(255,249,243,.84),rgba(255,240,229,.72));box-shadow:0 12px 28px rgba(75,38,22,.055)}
+body[data-page="story"] .story-v2 .sv-closing{margin-top:clamp(18px,3vw,34px);margin-bottom:clamp(48px,6vw,76px);min-height:118px;border-radius:34px}
+@media(max-width:900px){body[data-page="story"] .story-v2 .sv-hero-art{min-height:290px}body[data-page="story"] .story-v2 .sv-hero-art img{height:290px}body[data-page="story"] .story-v2 .sv-timeline-track{grid-template-rows:repeat(4,minmax(210px,auto));row-gap:24px}body[data-page="story"] .story-v2 .sv-behind{padding-top:50px;padding-bottom:54px}}
+@media(max-width:650px){body[data-page="story"] .story-v2 .sv-hero-art{min-height:215px}body[data-page="story"] .story-v2 .sv-hero-art img{height:215px}body[data-page="story"] .story-v2 .sv-timeline-track{grid-template-rows:none}body[data-page="story"] .story-v2 .sv-timeline-track>.sv-milestone:nth-of-type(1),body[data-page="story"] .story-v2 .sv-timeline-track>.sv-milestone:nth-of-type(2),body[data-page="story"] .story-v2 .sv-timeline-track>.sv-milestone:nth-of-type(3),body[data-page="story"] .story-v2 .sv-timeline-track>.sv-milestone:nth-of-type(4){grid-row:auto}body[data-page="story"] .story-v2 .sv-behind-copy{padding:20px}body[data-page="story"] .story-v2 .sv-closing{border-radius:24px}}
+@media(prefers-reduced-motion:reduce){body[data-page="story"] .story-v2 .sv-milestone{opacity:1!important;transform:none!important}}
+</style></head>
+<body data-page="story">
+<header class="site-header">
+<button aria-label="Open menu" class="icon-btn mobile-menu-btn" id="mobileMenuBtn">☰</button>
+<a aria-label="Crumb and Craft home" class="brand" href="index.html">
+<span class="brand-mark">✿</span>
+<span class="brand-name">CRUMB &amp; CRAFT<small>ARTISAN BAKERY</small></span>
+</a>
+<nav class="main-nav" id="mainNav">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link" href="shop.html">Shop</a>
+<a class="nav-link" href="collections.html">Collections</a>
+<a class="nav-link" href="custom-cakes.html">Custom Cakes</a>
+<a aria-current="page" class="nav-link active" href="our-story.html">Our Story</a>
+</nav>
+<div class="header-actions">
+<button aria-label="Search" class="icon-btn" id="searchToggle">⌕</button>
+<button aria-label="Wishlist" class="icon-btn" id="wishlistToggle">♡</button>
+<button aria-label="Shopping bag" class="icon-btn cart-trigger" id="cartToggle">♧<span class="count" id="cartCount">0</span></button>
+<a class="button button-dark header-order" href="shop.html">Order Online <span>↗</span></a>
+</div>
+</header>
+<div class="search-panel" id="searchPanel">
+<input aria-label="Search products" id="globalSearch" placeholder="Search cakes, pastries, cookies..." type="search"/>
+<button class="button button-dark" id="searchSubmit">Search</button>
+</div>
+<main aria-label="Our Story" class="story-v2">
+<section aria-labelledby="svHeroTitle" class="sv-hero">
+<div class="sv-hero-copy sv-reveal">
+<div class="sv-kicker">Our Story</div>
+<h1 class="sv-heading" id="svHeroTitle">The Story Behind<br/><em>Crumb &amp; Craft</em></h1>
+<p class="sv-copy">A journey of passion, ingredients and a whole lot of love for baking.</p>
+<div class="sv-actions">
+<a class="sv-btn" href="#sv-timeline">Our Journey <span aria-hidden="true">↓</span></a>
+<a class="sv-btn sv-btn-light" href="#sv-behind-scenes"><span aria-hidden="true">▷</span> Watch Our Story</a>
+</div>
+</div>
+<div class="sv-hero-art sv-reveal">
+<img alt="Whole chocolate celebration cake topped with fresh strawberries" fetchpriority="high" src="assets/newsletter-cake-transparent.png"/>
+</div>
+<a class="sv-scroll-cue" href="#sv-beginning"><span aria-hidden="true">⇩</span> Scroll to Explore Our Journey</a>
+</section>
+<section class="sv-beginning" id="sv-beginning">
+<div class="sv-storefront sv-reveal">
+<img alt="Warm artisan bakery storefront with inviting window displays" loading="lazy" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&amp;fit=crop&amp;w=1100&amp;q=88"/>
+</div>
+<div class="sv-beginning-copy sv-reveal">
+<div class="sv-kicker">Our Beginning</div>
+<h2 class="sv-heading">From a Simple Kitchen<br/>to a <em>Loved Bakery</em></h2>
+<p class="sv-copy">What started as a home kitchen experiment soon turned into a dream — to create handcrafted bakes that bring joy to people's everyday moments.</p>
+<svg aria-hidden="true" class="sv-house-mark" fill="none" viewbox="0 0 150 105">
+<path d="M12 51 75 8l63 43M25 45v49h100V45M61 94V62h28v32M42 60h10m46 0h10M15 102h120" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path>
+<path d="M110 20c-10 12-12 27-7 42m7-42c8 11 9 24 5 37m-12-20 12 5m-13 6 13 4" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path>
+</svg>
+</div>
+</section>
+<section aria-labelledby="svPhilosophyTitle" class="sv-philosophy sv-reveal">
+<div class="sv-kicker">What Drives Us</div>
+<h2 class="sv-heading" id="svPhilosophyTitle">Our Baking <em>Philosophy</em></h2>
+<div class="sv-philosophy-grid">
+<article class="sv-value-card"><span aria-hidden="true" class="sv-value-icon">♧</span><b>Quality First</b><p>Finest ingredients, always.</p></article>
+<article class="sv-value-card"><span aria-hidden="true" class="sv-value-icon">♡</span><b>Made with Love</b><p>Every bake carries our passion.</p></article>
+<article class="sv-value-card"><span aria-hidden="true" class="sv-value-icon">❧</span><b>Freshly Crafted</b><p>Baked in small batches daily.</p></article>
+</div>
+</section>
+<section aria-labelledby="svTimelineTitle" class="sv-timeline" id="sv-timeline">
+<div class="sv-timeline-head sv-reveal">
+<div class="sv-kicker">Our Journey</div>
+<h2 class="sv-heading" id="svTimelineTitle">A Sweet <em>Journey</em> So Far</h2>
+<p class="sv-timeline-intro">From a home kitchen experiment to a loved bakery, here are the key moments that shaped Crumb &amp; Craft.</p>
+</div>
+<div aria-label="Crumb and Craft journey timeline" class="sv-timeline-track">
+<div aria-hidden="true" class="sv-timeline-rail"><span class="sv-timeline-progress"></span></div>
+<article class="sv-milestone sv-milestone-left" data-milestone="2021">
+<span aria-hidden="true" class="sv-timeline-node"></span>
+<div class="sv-milestone-photo"><img alt="Hands carefully finishing freshly baked cupcakes" loading="lazy" src="assets/promise-cupcake-detail.webp"/></div>
+<div class="sv-milestone-copy">
+<div class="sv-milestone-meta"><span aria-hidden="true" class="sv-milestone-icon">♧</span><span class="sv-year">2021</span></div>
+<h3>The Beginning</h3><p>A small home kitchen with a big dream.</p><span class="sv-milestone-rule"></span>
+</div>
+</article>
+<article class="sv-milestone sv-milestone-right" data-milestone="2022">
+<span aria-hidden="true" class="sv-timeline-node"></span>
+<div class="sv-milestone-photo"><img alt="Fresh strawberry celebration cake finished with cream and berries" loading="lazy" src="assets/promise-strawberry-cake.webp"/></div>
+<div class="sv-milestone-copy">
+<div class="sv-milestone-meta"><span aria-hidden="true" class="sv-milestone-icon">♧</span><span class="sv-year">2022</span></div>
+<h3>Growing Our Craft</h3><p>Experimenting, learning and perfecting our recipes.</p><span class="sv-milestone-rule"></span>
+</div>
+</article>
+<article class="sv-milestone sv-milestone-left" data-milestone="2024">
+<span aria-hidden="true" class="sv-timeline-node"></span>
+<div class="sv-milestone-photo"><img alt="Welcoming artisan bakery storefront with inviting window displays" loading="lazy" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&amp;fit=crop&amp;w=1100&amp;q=88"/></div>
+<div class="sv-milestone-copy">
+<div class="sv-milestone-meta"><span aria-hidden="true" class="sv-milestone-icon">♧</span><span class="sv-year">2024</span></div>
+<h3>Our Bakery Opens</h3><p>From home bakes to a welcoming bakery in the city.</p><span class="sv-milestone-rule"></span>
+</div>
+</article>
+<article class="sv-milestone sv-milestone-right" data-milestone="Today">
+<span aria-hidden="true" class="sv-timeline-node"></span>
+<div class="sv-milestone-photo"><img alt="Whole chocolate cake topped with strawberries" loading="lazy" src="assets/newsletter-cake-transparent.png"/></div>
+<div class="sv-milestone-copy">
+<div class="sv-milestone-meta"><span aria-hidden="true" class="sv-milestone-icon">♧</span><span class="sv-year">Today</span></div>
+<h3>Still Baking Happiness</h3><p>A growing family of cake lovers and supporters.</p><span class="sv-milestone-rule"></span>
+</div>
+</article>
+</div>
+<p class="sv-history-note">Illustrative milestones based on the supplied design reference; confirm dates and history before publishing as factual claims.</p>
+</section>
+<section class="sv-behind" id="sv-behind-scenes">
+<div class="sv-behind-photo sv-reveal">
+<img alt="Baker carefully decorating a strawberry celebration cake" class="sv-behind-main" loading="lazy" src="assets/our-story-baker.png"/>
+<div class="sv-polaroid"><img alt="Fresh strawberry layer cake" loading="lazy" src="assets/promise-strawberry-cake.webp"/></div>
+</div>
+<div class="sv-behind-copy sv-reveal">
+<div class="sv-kicker">Behind the Scenes</div>
+<h2 class="sv-heading">The People, The Process,<br/>The <em>Passion</em></h2>
+<p class="sv-copy">Meet the hands and hearts behind every cake, pastry and dessert at Crumb &amp; Craft.</p>
+</div>
+</section>
+<section aria-label="More than a bakery" class="sv-closing sv-reveal">
+<div aria-hidden="true" class="sv-closing-icon">♧</div>
+<h2>More Than a <em>Bakery</em></h2>
+<p>It's a place for celebrations, comfort, and everyday happiness.<br/>And we're just getting started.</p>
+<div aria-hidden="true" class="sv-closing-heart">♡</div>
+</section>
+</main>
+<footer aria-label="Website footer" class="site-footer">
+<div class="cc-footer-shell">
+<div class="cc-footer-border">
+<div class="cc-footer-grid">
+<section aria-label="Crumb and Craft brand" class="cc-footer-brand">
+<a aria-label="Crumb and Craft home" class="cc-footer-logo" href="index.html">
+<span aria-hidden="true" class="cc-footer-flower">✿</span>
+<span class="cc-footer-wordmark">CRUMB &amp; CRAFT<small>ARTISAN BAKERY</small></span>
+</a>
+<p class="cc-footer-description">Artisan bakes, custom creations, and everyday delights — crafted with love, quality and the finest ingredients.</p>
+<div aria-label="Social media" class="cc-footer-socials">
+<a aria-label="Instagram" class="cc-footer-social" href="#instagram">
+<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="19" rx="5" width="19" x="2.5" y="2.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.7" cy="6.5" fill="currentColor" r=".8" stroke="none"></circle></svg>
+</a>
+<a aria-label="Facebook" class="cc-footer-social cc-footer-facebook" href="#facebook">f</a>
+<a aria-label="Pinterest" class="cc-footer-social cc-footer-pinterest" href="#pinterest">p</a>
+<a aria-label="YouTube" class="cc-footer-social" href="#youtube">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M22 7.2a2.8 2.8 0 0 0-2-2C18.3 4.7 12 4.7 12 4.7s-6.3 0-8 .5a2.8 2.8 0 0 0-2 2A28 28 0 0 0 1.5 12a28 28 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8 .5 8 .5s6.3 0 8-.5a2.8 2.8 0 0 0 2-2 28 28 0 0 0 .5-4.8 28 28 0 0 0-.5-4.8ZM9.8 15.6V8.4l6.1 3.6-6.1 3.6Z"></path></svg>
+</a>
+</div>
+</section>
+<nav aria-label="Explore" class="cc-footer-column">
+<h2 class="cc-footer-title">Explore</h2>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="shop.html">Shop</a></li>
+<li><a href="collections.html">Collections</a></li>
+<li><a href="custom-cakes.html">Custom Cakes</a></li>
+<li><a href="our-story.html">Our Story</a></li>
+</ul>
+</nav>
+<nav aria-label="Customer care" class="cc-footer-column">
+<h2 class="cc-footer-title">Customer Care</h2>
+<ul>
+<li><a href="#faq">FAQs</a></li>
+<li><a href="#delivery">Delivery Information</a></li>
+<li><a href="#returns">Returns &amp; Refunds</a></li>
+<li><a href="#order-tracking">Order Tracking</a></li>
+<li><a href="#contact">Contact Support</a></li>
+</ul>
+</nav>
+<section aria-label="Get in touch" class="cc-footer-column cc-footer-contact">
+<h2 class="cc-footer-title">Get in Touch</h2>
+<ul>
+<li>
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7 12.8 12.8 0 0 0 .7 2.8 2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4 12.8 12.8 0 0 0 2.8.7 2 2 0 0 1 1.7 2Z"></path></svg>
+<a href="tel:+919876543210">+91 98765 43210</a>
+</li>
+<li>
+<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 6-10 7L2 6"></path></svg>
+<a href="mailto:hello@crumbandcraft.com">hello@crumbandcraft.com</a>
+</li>
+<li>
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<span>Faridabad, Haryana, India</span>
+</li>
+<li>
+<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+<span>Mon – Sat : 9:00 AM – 7:00 PM</span>
+</li>
+</ul>
+</section>
+</div>
+<div aria-hidden="true" class="cc-footer-rule">
+<span></span>
+<div class="cc-footer-emblem">
+<svg aria-hidden="true" viewbox="0 0 76 64">
+<path d="M16 42h44M22 42c0-12 7-20 16-20s16 8 16 20M27 42V31c0-5 5-9 11-9s11 4 11 9v11M31 32c2-4 5-5 7-5s5 1 7 5M38 22v-8m-4 0h8m-4-5v5M12 49h52M20 54h36"></path>
+<path d="M8 29c5 2 8 6 10 11M68 29c-5 2-8 6-10 11M10 24l-4-5m60 5 4-5"></path>
+</svg>
+</div>
+<span></span>
+</div>
+<div class="cc-footer-bottom">
+<p>© 2026 CRUMB &amp; CRAFT. All rights reserved.</p>
+<div><a href="#privacy">Privacy Policy</a><i aria-hidden="true">|</i><a href="#terms">Terms &amp; Conditions</a></div>
+</div>
+</div>
+</div>
+</footer>
+<div class="overlay" id="overlay"></div>
+<aside aria-label="Shopping cart" class="drawer" id="cartDrawer">
+<div class="drawer-head"><div><div class="eyebrow">YOUR LITTLE BASKET</div><h3>Shopping bag <span id="drawerCount">(0)</span></h3></div><button class="close-btn" data-close="">×</button></div>
+<div class="drawer-items" id="cartItems"></div>
+<div class="drawer-bottom"><div class="subtotal"><span>Subtotal</span><b id="cartSubtotal">₹0</b></div><small>Delivery and taxes calculated at checkout.</small><button class="button button-dark full-width" id="checkoutBtn">Continue to checkout <span>→</span></button><a class="continue-link" data-close="" href="shop.html">Continue shopping</a></div>
+</aside>
+<aside aria-label="Wishlist" class="drawer" id="wishlistDrawer">
+<div class="drawer-head"><div><div class="eyebrow">SAVED FOR LATER</div><h3>Your wishlist</h3></div><button class="close-btn" data-close="">×</button></div>
+<div class="drawer-items" id="wishlistItems"></div>
+</aside>
+<div class="modal" id="productModal">
+<button class="close-btn modal-close" data-close="">×</button>
+<div id="productModalContent"></div>
+</div>
+<div class="modal studio-modal" id="studioModal">
+<button class="close-btn modal-close" data-close="">×</button>
+<div class="studio-content">
+<div class="eyebrow">CRUMB &amp; CRAFT · CUSTOM CAKE STUDIO</div>
+<h2>Let's dream up something <em>sweet.</em></h2>
+<p>Tell us about the cake you're imagining. We'll prepare a design brief for our bakers.</p>
+<form class="studio-form" id="studioForm">
+<div class="studio-live-preview" id="studioLivePreview"><span class="studio-cake-icon">✿</span><div><small>YOUR CAKE IN THE MAKING</small><b id="studioPreviewTitle">Chocolate · 1 kg</b><span id="studioPreviewDetail">A little celebration, made personal.</span></div><span class="studio-preview-sparkle">✧</span></div>
+<label>What is the occasion?<select id="occasion"><option>Birthday</option><option>Wedding</option><option>Anniversary</option><option>Baby shower</option><option>Just because</option></select></label>
+<div class="form-row"><label>Preferred size<select id="cakeSize"><option>0.5 kg</option><option selected="">1 kg</option><option>2 kg</option><option>3 kg</option><option>Custom size</option></select></label><label>Flavour<select id="cakeFlavour"><option>Chocolate</option><option>Vanilla</option><option>Red velvet</option><option>Strawberry</option><option>Butterscotch</option></select></label></div>
+<label>Describe your dream cake<textarea id="cakePrompt" placeholder="A two-tier pastel cake with fresh flowers, a little gold detail and a birthday message..." required="" rows="3"></textarea></label>
+<label>Estimated budget<select id="cakeBudget"><option>Under ₹1,000</option><option>₹1,000 – ₹2,000</option><option>₹2,000 – ₹4,000</option><option>₹4,000+</option></select></label>
+<button class="button button-dark full-width" type="submit">Create my cake brief <span>✧</span></button>
+<small class="form-note">This demo creates a local enquiry preview. AI image generation and real submission will be connected in a later release.</small>
+</form>
+<div class="studio-result hidden" id="studioResult"></div>
+</div>
+</div>
+<div aria-label="Bakery gallery" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" role="dialog">
+<button aria-label="Close gallery" class="close-btn lightbox-close" id="galleryClose">×</button>
+<button aria-label="Previous image" class="lightbox-arrow lightbox-prev" id="galleryPrev">‹</button>
+<img alt="Bakery gallery image" id="lightboxImage" src=""/>
+<button aria-label="Next image" class="lightbox-arrow lightbox-next" id="galleryNext">›</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const root = document.querySelector('body[data-page="story"] .story-v2');
+  if (!root) return;
+  const revealItems = root.querySelectorAll('.sv-reveal');
+  const timeline = root.querySelector('.sv-timeline');
+  const track = root.querySelector('.sv-timeline-track');
+  const milestones = [...root.querySelectorAll('.sv-milestone')];
+  const progress = root.querySelector('.sv-timeline-progress');
+  milestones.forEach(item => item.classList.add('is-pending'));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduced) {
+    revealItems.forEach(item => item.classList.add('sv-in'));
+    milestones.forEach(item => { item.classList.add('is-revealed', 'is-reached'); item.classList.remove('is-pending'); });
+    if (progress) progress.style.height = '100%';
+    timeline?.classList.add('is-progressing');
+    return;
+  }
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sv-in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach((item, index) => {
+      item.style.transitionDelay = `${Math.min(index % 4, 3) * 75}ms`;
+      revealObserver.observe(item);
+    });
+
+    const milestoneObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-revealed'); entry.target.classList.remove('is-pending'); }
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+    milestones.forEach(item => milestoneObserver.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add('sv-in'));
+    milestones.forEach(item => { item.classList.add('is-revealed'); item.classList.remove('is-pending'); });
+  }
+
+  if (!timeline || !track || !progress || reduced) {
+    timeline?.classList.add('is-visible');
+    milestones.forEach(item => { item.classList.add('is-revealed'); item.classList.remove('is-pending'); });
+    if (progress) progress.style.height = '100%';
+    return;
+  }
+
+  let frame = 0;
+  const updateProgress = () => {
+    frame = 0;
+    const rect = track.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const start = vh * 0.78;
+    const end = vh * 0.28;
+    const total = rect.height + (start - end);
+    const value = Math.max(0, Math.min(1, (start - rect.top) / Math.max(1, total)));
+    progress.style.height = `${value * 100}%`;
+    timeline.classList.toggle('is-progressing', value > 0);
+    milestones.forEach(item => {
+      const node = item.querySelector('.sv-timeline-node');
+      if (!node) return;
+      const nodeRect = node.getBoundingClientRect();
+      const nodeY = nodeRect.top + nodeRect.height / 2;
+      const lineBottom = rect.top + rect.height * value;
+      if (lineBottom >= nodeY - 4) item.classList.add('is-reached');
+      else item.classList.remove('is-reached');
+    });
+  };
+  const requestUpdate = () => {
+    if (!frame) frame = requestAnimationFrame(updateProgress);
+  };
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  requestUpdate();
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>

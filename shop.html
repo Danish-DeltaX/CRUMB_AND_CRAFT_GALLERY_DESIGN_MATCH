@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8eee8" />
+  <meta name="description" content="Shop handcrafted cakes, pastries, breads and sweet treats at CRUMB & CRAFT Artisan Bakery." />
+  <title>Shop Freshly Baked Treats — CRUMB & CRAFT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="shop">
+  <header class="site-header">
+    <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+    <a class="brand" href="index.html" aria-label="Crumb and Craft home">
+      <span class="brand-mark">✿</span>
+      <span class="brand-name">CRUMB & CRAFT<small>ARTISAN BAKERY</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a class="nav-link " href="index.html">Home</a>
+      <a class="nav-link active" href="shop.html" aria-current="page">Shop</a>
+      <a class="nav-link" href="collections.html">Collections</a>
+      <a class="nav-link " href="custom-cakes.html">Custom Cakes</a>
+      <a class="nav-link " href="our-story.html">Our Story</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button>
+      <button class="icon-btn" id="wishlistToggle" aria-label="Wishlist">♡</button>
+      <button class="icon-btn cart-trigger" id="cartToggle" aria-label="Shopping bag">♧<span class="count" id="cartCount">0</span></button>
+      <a class="button button-dark header-order" href="shop.html">Order Online <span>↗</span></a>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel">
+    <input id="globalSearch" type="search" placeholder="Search cakes, pastries, cookies..." aria-label="Search products" />
+    <button class="button button-dark" id="searchSubmit">Search</button>
+  </div>
+
+  <main class="cc-shop-page">
+    <section class="cc-shop-trust" aria-label="Bakery qualities">
+      <div><span aria-hidden="true">♧</span><b>Small Batches</b></div>
+      <i aria-hidden="true"></i>
+      <div><span aria-hidden="true">✧</span><b>Premium Ingredients</b></div>
+      <i aria-hidden="true"></i>
+      <div><span aria-hidden="true">♨</span><b>Freshly Baked Daily</b></div>
+    </section>
+
+    <section class="cc-shop-hero" aria-labelledby="shopHeroTitle">
+      <div class="cc-shop-hero-copy">
+        <div class="eyebrow"><span></span> THE BAKERY SHOP <span></span></div>
+        <h1 id="shopHeroTitle">Freshly Baked. <em>Just for You.</em></h1>
+        <p>Explore our full range of cakes, pastries, breads and sweet treats — baked fresh, every day.</p>
+        <div class="cc-shop-hero-actions">
+          <a class="button button-dark" href="#shop">All Products <span>↗</span></a>
+          <a class="button button-outline" href="collections.html"><span aria-hidden="true">♧</span> Explore Collections</a>
+        </div>
+      </div>
+      <div class="cc-shop-hero-art" aria-hidden="true">
+        <span class="cc-shop-hero-stamp">FRESH<br><b>✿</b><br>DAILY</span>
+        <span class="cc-shop-hero-swoosh"></span>
+      </div>
+    </section>
+
+    <section class="cc-shop-catalogue section-wrap" id="shop" aria-label="Shop bakery products">
+      <div class="cc-shop-categorybar">
+        <div class="cc-shop-categories" id="filterChips" aria-label="Product categories">
+          <button class="chip active" data-filter="All" aria-pressed="true">All Treats</button>
+          <button class="chip" data-filter="Cakes" aria-pressed="false">Cakes</button>
+          <button class="chip" data-filter="Pastries" aria-pressed="false">Pastries</button>
+          <button class="chip" data-filter="Cookies" aria-pressed="false">Cookies</button>
+          <button class="chip" data-filter="Breads" aria-pressed="false">Breads</button>
+          <button class="chip" data-filter="Desserts" aria-pressed="false">Desserts</button>
+          <button class="chip" data-filter="Gift Boxes" aria-pressed="false">Gift Boxes</button>
+        </div>
+        <label class="cc-shop-sort"> <span>Sort:</span>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low">Price: Low to high</option>
+            <option value="high">Price: High to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="cc-shop-results-layout">
+        <aside class="cc-shop-filters" aria-label="Product filters">
+          <div class="cc-shop-filter-heading"><h2>Filters</h2><button type="button" id="shopFilterReset">Reset <span aria-hidden="true">↻</span></button></div>
+          <fieldset class="cc-shop-filter-group">
+            <legend>Category</legend>
+            <label><input type="checkbox" data-shop-category="Cakes"> <span>Cakes</span></label>
+            <label><input type="checkbox" data-shop-category="Pastries"> <span>Pastries</span></label>
+            <label><input type="checkbox" data-shop-category="Breads"> <span>Breads</span></label>
+            <label><input type="checkbox" data-shop-category="Cookies"> <span>Cookies</span></label>
+            <label><input type="checkbox" data-shop-category="Desserts"> <span>Desserts</span></label>
+            <label><input type="checkbox" data-shop-category="Gift Boxes"> <span>Gift Boxes</span></label>
+          </fieldset>
+          <div class="cc-shop-filter-group cc-shop-price-filter">
+            <label for="shopPriceMax">Price Range</label>
+            <input id="shopPriceMax" type="range" min="149" max="4999" step="100" value="4999">
+            <div><span>₹149</span><b id="shopPriceValue">₹4,999</b></div>
+          </div>
+          <div class="cc-shop-filter-note">Showing the treats currently listed in our bakery catalogue.</div>
+        </aside>
+
+        <div class="cc-shop-products-area">
+          <div class="cc-shop-products-heading">
+            <div><div class="eyebrow">OUR PRODUCTS <span></span></div><h2>Bakery <em>Favourites</em></h2><p id="shopResultCount" aria-live="polite">Showing our available treats</p></div>
+            <form class="cc-shop-search" id="shopSearchForm" role="search">
+              <span aria-hidden="true">⌕</span><input id="shopSearchInput" type="search" placeholder="Search cakes, pastries, breads..." aria-label="Search shop products"><button type="submit" aria-label="Submit search">→</button>
+            </form>
+          </div>
+          <div class="product-grid cc-shop-product-grid" id="productGrid"></div>
+          <div class="empty-state hidden" id="emptyState">No treats found. Try another category or search.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-shop-note section-wrap" aria-label="Bakery note">
+      <span>✿</span><p>Made in small batches, with thoughtful ingredients and a little extra love.</p><span>✿</span>
+    </section>
+
+    <!-- Shared script hooks retained for the existing app.js; hidden on this page. -->
+    <form id="newsletterForm" class="cc-shop-hidden-hooks" aria-hidden="true"><input type="email"><button type="submit">Join</button></form>
+    <button id="openStudio" class="cc-shop-hidden-hooks" type="button" tabindex="-1" aria-hidden="true">Open studio</button>
+  </main>
+
+  <footer class="site-footer" aria-label="Website footer">
+  <div class="cc-footer-shell">
+    <div class="cc-footer-border">
+      <div class="cc-footer-grid">
+        <section class="cc-footer-brand" aria-label="Crumb and Craft brand">
+          <a class="cc-footer-logo" href="index.html" aria-label="Crumb and Craft home">
+            <span class="cc-footer-flower" aria-hidden="true">✿</span>
+            <span class="cc-footer-wordmark">CRUMB &amp; CRAFT<small>ARTISAN BAKERY</small></span>
+          </a>
+          <p class="cc-footer-description">Artisan bakes, custom creations, and everyday delights — crafted with love, quality and the finest ingredients.</p>
+          <div class="cc-footer-socials" aria-label="Social media">
+            <a href="#instagram" aria-label="Instagram" class="cc-footer-social">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#facebook" aria-label="Facebook" class="cc-footer-social cc-footer-facebook">f</a>
+            <a href="#pinterest" aria-label="Pinterest" class="cc-footer-social cc-footer-pinterest">p</a>
+            <a href="#youtube" aria-label="YouTube" class="cc-footer-social">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7.2a2.8 2.8 0 0 0-2-2C18.3 4.7 12 4.7 12 4.7s-6.3 0-8 .5a2.8 2.8 0 0 0-2 2A28 28 0 0 0 1.5 12a28 28 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8 .5 8 .5s6.3 0 8-.5a2.8 2.8 0 0 0 2-2 28 28 0 0 0 .5-4.8 28 28 0 0 0-.5-4.8ZM9.8 15.6V8.4l6.1 3.6-6.1 3.6Z"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <nav class="cc-footer-column" aria-label="Explore">
+          <h2 class="cc-footer-title">Explore</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="custom-cakes.html">Custom Cakes</a></li>
+            <li><a href="our-story.html">Our Story</a></li>
+          </ul>
+        </nav>
+
+        <nav class="cc-footer-column" aria-label="Customer care">
+          <h2 class="cc-footer-title">Customer Care</h2>
+          <ul>
+            <li><a href="#faq">FAQs</a></li>
+            <li><a href="#delivery">Delivery Information</a></li>
+            <li><a href="#returns">Returns &amp; Refunds</a></li>
+            <li><a href="#order-tracking">Order Tracking</a></li>
+            <li><a href="#contact">Contact Support</a></li>
+          </ul>
+        </nav>
+
+        <section class="cc-footer-column cc-footer-contact" aria-label="Get in touch">
+          <h2 class="cc-footer-title">Get in Touch</h2>
+          <ul>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7 12.8 12.8 0 0 0 .7 2.8 2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4 12.8 12.8 0 0 0 2.8.7 2 2 0 0 1 1.7 2Z"/></svg>
+              <a href="tel:+919876543210">+91 98765 43210</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+              <a href="mailto:hello@crumbandcraft.com">hello@crumbandcraft.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>Faridabad, Haryana, India</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span>Mon – Sat : 9:00 AM – 7:00 PM</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="cc-footer-rule" aria-hidden="true">
+        <span></span>
+        <div class="cc-footer-emblem">
+          <svg viewBox="0 0 76 64" aria-hidden="true">
+            <path d="M16 42h44M22 42c0-12 7-20 16-20s16 8 16 20M27 42V31c0-5 5-9 11-9s11 4 11 9v11M31 32c2-4 5-5 7-5s5 1 7 5M38 22v-8m-4 0h8m-4-5v5M12 49h52M20 54h36" />
+            <path d="M8 29c5 2 8 6 10 11M68 29c-5 2-8 6-10 11M10 24l-4-5m60 5 4-5" />
+          </svg>
+        </div>
+        <span></span>
+      </div>
+
+      <div class="cc-footer-bottom">
+        <p>© 2026 CRUMB &amp; CRAFT. All rights reserved.</p>
+        <div><a href="#privacy">Privacy Policy</a><i aria-hidden="true">|</i><a href="#terms">Terms &amp; Conditions</a></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><div><div class="eyebrow">YOUR LITTLE BASKET</div><h3>Shopping bag <span id="drawerCount">(0)</span></h3></div><button class="close-btn" data-close>×</button></div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-bottom"><div class="subtotal"><span>Subtotal</span><b id="cartSubtotal">₹0</b></div><small>Delivery and taxes calculated at checkout.</small><button class="button button-dark full-width" id="checkoutBtn">Continue to checkout <span>→</span></button><a href="shop.html" class="continue-link" data-close>Continue shopping</a></div>
+  </aside>
+
+  <aside class="drawer" id="wishlistDrawer" aria-label="Wishlist">
+    <div class="drawer-head"><div><div class="eyebrow">SAVED FOR LATER</div><h3>Your wishlist</h3></div><button class="close-btn" data-close>×</button></div>
+    <div class="drawer-items" id="wishlistItems"></div>
+  </aside>
+
+  <div class="modal" id="productModal">
+    <button class="close-btn modal-close" data-close>×</button>
+    <div id="productModalContent"></div>
+  </div>
+
+  <div class="modal studio-modal" id="studioModal">
+    <button class="close-btn modal-close" data-close>×</button>
+    <div class="studio-content">
+      <div class="eyebrow">CRUMB & CRAFT · CUSTOM CAKE STUDIO</div>
+      <h2>Let's dream up something <em>sweet.</em></h2>
+      <p>Tell us about the cake you're imagining. We'll prepare a design brief for our bakers.</p>
+      <form id="studioForm" class="studio-form">
+        <div class="studio-live-preview" id="studioLivePreview"><span class="studio-cake-icon">✿</span><div><small>YOUR CAKE IN THE MAKING</small><b id="studioPreviewTitle">Chocolate · 1 kg</b><span id="studioPreviewDetail">A little celebration, made personal.</span></div><span class="studio-preview-sparkle">✧</span></div>
+        <label>What is the occasion?<select id="occasion"><option>Birthday</option><option>Wedding</option><option>Anniversary</option><option>Baby shower</option><option>Just because</option></select></label>
+        <div id="custom-cake-studio" class="form-row"><label>Preferred size<select id="cakeSize"><option>0.5 kg</option><option selected>1 kg</option><option>2 kg</option><option>3 kg</option><option>Custom size</option></select></label><label>Flavour<select id="cakeFlavour"><option>Chocolate</option><option>Vanilla</option><option>Red velvet</option><option>Strawberry</option><option>Butterscotch</option></select></label></div>
+        <label>Describe your dream cake<textarea id="cakePrompt" rows="3" placeholder="A two-tier pastel cake with fresh flowers, a little gold detail and a birthday message..." required></textarea></label>
+        <label>Estimated budget<select id="cakeBudget"><option>Under ₹1,000</option><option>₹1,000 – ₹2,000</option><option>₹2,000 – ₹4,000</option><option>₹4,000+</option></select></label>
+        <button class="button button-dark full-width" type="submit">Create my cake brief <span>✧</span></button>
+        <small class="form-note">This demo creates a local enquiry preview. AI image generation and real submission will be connected in a later release.</small>
+      </form>
+      <div class="studio-result hidden" id="studioResult"></div>
+    </div>
+  </div>
+
+  <div class="gallery-lightbox" id="galleryLightbox" aria-modal="true" role="dialog" aria-label="Bakery gallery">
+    <button class="close-btn lightbox-close" id="galleryClose" aria-label="Close gallery">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="galleryPrev" aria-label="Previous image">‹</button>
+    <img id="lightboxImage" src="" alt="Bakery gallery image" />
+    <button class="lightbox-arrow lightbox-next" id="galleryNext" aria-label="Next image">›</button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

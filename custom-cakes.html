@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8eee8">
+  <meta name="description" content="Create a custom celebration cake with CRUMB & CRAFT. Choose your occasion, flavour, size and design.">
+  <title>Custom Cakes — CRUMB &amp; CRAFT Artisan Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="custom-cakes">
+<header class="site-header">
+<button aria-label="Open menu" class="icon-btn mobile-menu-btn" id="mobileMenuBtn">☰</button>
+<a aria-label="Crumb and Craft home" class="brand" href="index.html">
+<span class="brand-mark">✿</span>
+<span class="brand-name">CRUMB &amp; CRAFT<small>ARTISAN BAKERY</small></span>
+</a>
+<nav class="main-nav" id="mainNav">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link" href="shop.html">Shop</a>
+<a class="nav-link" href="collections.html">Collections</a>
+<a aria-current="page" class="nav-link active" href="custom-cakes.html">Custom Cakes</a>
+<a class="nav-link" href="our-story.html">Our Story</a>
+</nav>
+<div class="header-actions">
+<button aria-label="Search" class="icon-btn" id="searchToggle">⌕</button>
+<button aria-label="Wishlist" class="icon-btn" id="wishlistToggle">♡</button>
+<button aria-label="Shopping bag" class="icon-btn cart-trigger" id="cartToggle">♧<span class="count" id="cartCount">0</span></button>
+<a class="button button-dark header-order" href="shop.html">Order Online <span>↗</span></a>
+</div>
+</header>
+<div class="search-panel" id="searchPanel">
+<input aria-label="Search products" id="globalSearch" placeholder="Search cakes, pastries, cookies..." type="search"/>
+<button class="button button-dark" id="searchSubmit">Search</button>
+</div>
+
+<main class="cc-custom-page">
+  <section class="cc-custom-hero" aria-labelledby="ccCustomHeroTitle">
+    <div class="cc-custom-hero-copy">
+      <div class="cc-custom-eyebrow">CUSTOM CAKES <span></span></div>
+      <h1 id="ccCustomHeroTitle">Your Dream Cake,<br><em>Custom Made.</em></h1>
+      <p>Personalized cakes for birthdays, weddings, celebrations<br class="cc-wide-break"> and every special moment in your life.</p>
+      <div class="cc-custom-hero-actions">
+        <a class="cc-custom-btn cc-custom-btn-dark" href="#cake-studio">Design Your Cake <span>↗</span></a>
+        <a class="cc-custom-btn cc-custom-btn-light" href="mailto:hello@crumbandcraft.com?subject=Custom%20Cake%20Consultation"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.5 5.5l13 13m0-13-13 13"/></svg>Book a Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-custom-trust" aria-label="Custom cake benefits">
+    <div><svg viewBox="0 0 32 32"><path d="M5 25h22M7 25V13h18v12M10 9V5m6 4V3m6 6V5"/></svg><b>100% Custom Designed</b></div>
+    <i></i>
+    <div><svg viewBox="0 0 32 32"><path d="M16 28V5m0 14C7 19 5 13 5 7c7 0 11 4 11 12Zm0-5c0-7 5-11 11-11 0 7-4 11-11 11Z"/></svg><b>Premium Ingredients</b></div>
+    <i></i>
+    <div><svg viewBox="0 0 32 32"><path d="M3 9h17v15H3zM20 14h5l4 5v5h-9zM8 27a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm17 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg><b>On-Time Delivery</b></div>
+    <i></i>
+    <div><svg viewBox="0 0 32 32"><path d="m16 3 4 3 5-.2 1.2 4.6 3.5 3-2 4.3.6 4.6-4.5 1.5-2.7 3.8-5.1-1.1-4.7 1.1-2.7-3.8-4.5-1.5.6-4.6-2-4.3 3.5-3L8.4 5.8l5 .2Z"/><path d="m11 16 3.3 3.2 6.8-7"/></svg><b>Perfect for Every Occasion</b></div>
+  </section>
+
+  <section class="cc-cake-studio" id="cake-studio" aria-labelledby="ccStudioTitle">
+    <div class="cc-studio-visual">
+      <div class="cc-studio-visual-halo"></div>
+      <img src="assets/promise-strawberry-cake.webp" alt="Hand-finished strawberry cream celebration cake decorated with fresh berries" loading="eager">
+      <div class="cc-create-note"><span>✿</span><b>Create<br>Your Own<br>Cake</b><i>↘</i></div>
+      <span class="cc-studio-image-caption">MADE WITH CARE · MADE FOR YOU</span>
+    </div>
+
+    <div class="cc-studio-form-wrap">
+      <div class="cc-custom-eyebrow">CAKE STUDIO <span></span></div>
+      <h2 id="ccStudioTitle">Customize <em>Your Cake</em></h2>
+      <p class="cc-studio-intro">Tell us what you're dreaming of, and we'll bake it to life.</p>
+
+      <form class="cc-custom-form" id="ccCakeRequestForm">
+        <div class="cc-form-grid">
+          <label class="cc-field"><span class="cc-field-icon">♧</span><span class="cc-field-content"><b>Occasion <sup>*</sup></b><select name="occasion" required><option value="">Select Occasion</option><option>Birthday</option><option>Wedding</option><option>Anniversary</option><option>Engagement</option><option>Baby Shower</option><option>Other</option></select></span></label>
+          <label class="cc-field"><span class="cc-field-icon">♨</span><span class="cc-field-content"><b>Cake Type <sup>*</sup></b><select name="cakeType" required><option value="">Select Cake Type</option><option>Chocolate Cake</option><option>Vanilla Cake</option><option>Red Velvet Cake</option><option>Cheesecake</option><option>Fruit Cake</option><option>Custom Cake</option></select></span></label>
+          <label class="cc-field"><span class="cc-field-icon">♢</span><span class="cc-field-content"><b>Flavour <sup>*</sup></b><select name="flavour" required><option value="">Choose Flavour</option><option>Chocolate</option><option>Vanilla</option><option>Strawberry</option><option>Butterscotch</option><option>Red Velvet</option><option>Other</option></select></span></label>
+          <label class="cc-field"><span class="cc-field-icon">♙</span><span class="cc-field-content"><b>Size / Servings <sup>*</sup></b><select name="size" required><option value="">Select Size</option><option>0.5 kg</option><option>1 kg</option><option>1.5 kg</option><option>2 kg</option><option>3 kg</option><option>Custom Size</option></select></span></label>
+        </div>
+        <label class="cc-field cc-field-wide"><span class="cc-field-icon">✧</span><span class="cc-field-content"><b>Design / Theme</b><input type="text" name="design" placeholder="e.g. Floral, Minimal, Cartoon, etc."></span></label>
+        <label class="cc-field cc-field-wide cc-instructions"><span class="cc-field-icon">▤</span><span class="cc-field-content"><b>Special Instructions</b><textarea name="instructions" rows="3" placeholder="Tell us more about your idea..."></textarea></span></label>
+        <button class="cc-custom-submit" type="submit">Get a Custom Quote <span>↗</span></button>
+        <p class="cc-form-note">Your details stay in this browser until you choose to prepare an email enquiry. No order is placed automatically.</p>
+        <div class="cc-form-feedback" id="ccCakeFeedback" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="cc-inspiration" aria-labelledby="ccInspirationTitle">
+    <div class="cc-inspiration-heading">
+      <div><div class="cc-custom-eyebrow">LIBRARY <span></span></div><h2 id="ccInspirationTitle">Get <em>Inspired</em></h2></div>
+      <div class="cc-inspiration-controls">
+        <a href="mailto:hello@crumbandcraft.com?subject=Custom%20Cake%20Design%20Enquiry" class="cc-view-designs">View All Designs <span>↗</span></a>
+        <button type="button" class="cc-carousel-arrow" id="ccInspirationPrev" aria-label="Previous cake designs">‹</button>
+        <button type="button" class="cc-carousel-arrow" id="ccInspirationNext" aria-label="Next cake designs">›</button>
+      </div>
+    </div>
+    <div class="cc-inspiration-track" id="ccInspirationTrack" tabindex="0" aria-label="Cake inspiration designs">
+      <a class="cc-inspiration-card" href="#cake-studio"><img src="assets/seasonal-chocolate-cake.png" alt="Chocolate birthday cake inspiration" loading="lazy"><b>Birthday Cakes</b></a>
+      <a class="cc-inspiration-card" href="#cake-studio"><img src="assets/promise-strawberry-cake.webp" alt="Elegant strawberry cream cake inspiration" loading="lazy"><b>Wedding Cakes</b></a>
+      <a class="cc-inspiration-card" href="#cake-studio"><img src="assets/promise-cupcake-detail.webp" alt="Colourful decorated cupcakes for kids" loading="lazy"><b>Kids' Cakes</b></a>
+      <a class="cc-inspiration-card" href="#cake-studio"><img src="assets/custom-cake-cupcake-hero.png" alt="Chocolate celebration cupcake inspiration" loading="lazy"><b>Celebration Cakes</b></a>
+      <a class="cc-inspiration-card" href="#cake-studio"><img src="assets/newsletter-cake-transparent.png" alt="Chocolate drip cake with strawberries" loading="lazy"><b>Anniversary Cakes</b></a>
+    </div>
+  </section>
+
+  <section class="cc-ai-promo" aria-labelledby="ccAiTitle">
+    <div class="cc-ai-copy">
+      <span class="cc-new-badge">✦ NEW</span>
+      <h2 id="ccAiTitle">AI Cake <em>Designer</em></h2>
+      <p>Share your idea or theme, and let our cake studio shape a unique cake brief around your inspiration.</p>
+      <button class="cc-custom-btn cc-custom-btn-dark" id="openStudio" type="button">Try AI Cake Designer <span>↗</span></button>
+      <small class="cc-ai-note">Interactive concept preview · no AI image generation connected</small>
+    </div>
+    <div class="cc-ai-preview">
+      <div class="cc-idea-note"><b>Your Idea ✿</b><span>A pink floral cake<br>for a birthday</span></div>
+      <div class="cc-tablet-frame"><div class="cc-tablet-screen"><img src="assets/newsletter-cake-transparent.png" alt="Cake concept preview with chocolate and strawberries" loading="lazy"><span>CRUMB &amp; CRAFT · CAKE STUDIO</span></div></div>
+      <div class="cc-ai-stamp"><b>✧ AI ✧</b><span>Powered<br>Cake Design</span></div>
+    </div>
+  </section>
+</main>
+
+<div class="cc-custom-runtime" aria-hidden="true">
+  <div id="productGrid"></div><div id="emptyState" class="hidden"></div>
+  <div id="filterChips"><button class="chip" data-filter="All"></button></div>
+  <select id="sortSelect"><option value="featured">Featured</option></select>
+  <a id="viewAll" href="shop.html"></a><div id="shop"></div>
+  <form id="newsletterForm"><input type="email"></form>
+</div>
+
+<footer aria-label="Website footer" class="site-footer">
+<div class="cc-footer-shell">
+<div class="cc-footer-border">
+<div class="cc-footer-grid">
+<section aria-label="Crumb and Craft brand" class="cc-footer-brand">
+<a aria-label="Crumb and Craft home" class="cc-footer-logo" href="index.html">
+<span aria-hidden="true" class="cc-footer-flower">✿</span>
+<span class="cc-footer-wordmark">CRUMB &amp; CRAFT<small>ARTISAN BAKERY</small></span>
+</a>
+<p class="cc-footer-description">Artisan bakes, custom creations, and everyday delights — crafted with love, quality and the finest ingredients.</p>
+<div aria-label="Social media" class="cc-footer-socials">
+<a aria-label="Instagram" class="cc-footer-social" href="#instagram">
+<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="19" rx="5" width="19" x="2.5" y="2.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.7" cy="6.5" fill="currentColor" r=".8" stroke="none"></circle></svg>
+</a>
+<a aria-label="Facebook" class="cc-footer-social cc-footer-facebook" href="#facebook">f</a>
+<a aria-label="Pinterest" class="cc-footer-social cc-footer-pinterest" href="#pinterest">p</a>
+<a aria-label="YouTube" class="cc-footer-social" href="#youtube">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M22 7.2a2.8 2.8 0 0 0-2-2C18.3 4.7 12 4.7 12 4.7s-6.3 0-8 .5a2.8 2.8 0 0 0-2 2A28 28 0 0 0 1.5 12a28 28 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8 .5 8 .5s6.3 0 8-.5a2.8 2.8 0 0 0 2-2 28 28 0 0 0 .5-4.8 28 28 0 0 0-.5-4.8ZM9.8 15.6V8.4l6.1 3.6-6.1 3.6Z"></path></svg>
+</a>
+</div>
+</section>
+<nav aria-label="Explore" class="cc-footer-column">
+<h2 class="cc-footer-title">Explore</h2>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="shop.html">Shop</a></li>
+<li><a href="collections.html">Collections</a></li>
+<li><a href="custom-cakes.html">Custom Cakes</a></li>
+<li><a href="our-story.html">Our Story</a></li>
+</ul>
+</nav>
+<nav aria-label="Customer care" class="cc-footer-column">
+<h2 class="cc-footer-title">Customer Care</h2>
+<ul>
+<li><a href="#faq">FAQs</a></li>
+<li><a href="#delivery">Delivery Information</a></li>
+<li><a href="#returns">Returns &amp; Refunds</a></li>
+<li><a href="#order-tracking">Order Tracking</a></li>
+<li><a href="#contact">Contact Support</a></li>
+</ul>
+</nav>
+<section aria-label="Get in touch" class="cc-footer-column cc-footer-contact">
+<h2 class="cc-footer-title">Get in Touch</h2>
+<ul>
+<li>
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7 12.8 12.8 0 0 0 .7 2.8 2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4 12.8 12.8 0 0 0 2.8.7 2 2 0 0 1 1.7 2Z"></path></svg>
+<a href="tel:+919876543210">+91 98765 43210</a>
+</li>
+<li>
+<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 6-10 7L2 6"></path></svg>
+<a href="mailto:hello@crumbandcraft.com">hello@crumbandcraft.com</a>
+</li>
+<li>
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<span>Faridabad, Haryana, India</span>
+</li>
+<li>
+<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+<span>Mon – Sat : 9:00 AM – 7:00 PM</span>
+</li>
+</ul>
+</section>
+</div>
+<div aria-hidden="true" class="cc-footer-rule">
+<span></span>
+<div class="cc-footer-emblem">
+<svg aria-hidden="true" viewbox="0 0 76 64">
+<path d="M16 42h44M22 42c0-12 7-20 16-20s16 8 16 20M27 42V31c0-5 5-9 11-9s11 4 11 9v11M31 32c2-4 5-5 7-5s5 1 7 5M38 22v-8m-4 0h8m-4-5v5M12 49h52M20 54h36"></path>
+<path d="M8 29c5 2 8 6 10 11M68 29c-5 2-8 6-10 11M10 24l-4-5m60 5 4-5"></path>
+</svg>
+</div>
+<span></span>
+</div>
+<div class="cc-footer-bottom">
+<p>© 2026 CRUMB &amp; CRAFT. All rights reserved.</p>
+<div><a href="#privacy">Privacy Policy</a><i aria-hidden="true">|</i><a href="#terms">Terms &amp; Conditions</a></div>
+</div>
+</div>
+</div>
+</footer>
+<div class="overlay" id="overlay"></div><aside aria-label="Shopping cart" class="drawer" id="cartDrawer">
+<div class="drawer-head"><div><div class="eyebrow">YOUR LITTLE BASKET</div><h3>Shopping bag <span id="drawerCount">(0)</span></h3></div><button class="close-btn" data-close="">×</button></div>
+<div class="drawer-items" id="cartItems"></div>
+<div class="drawer-bottom"><div class="subtotal"><span>Subtotal</span><b id="cartSubtotal">₹0</b></div><small>Delivery and taxes calculated at checkout.</small><button class="button button-dark full-width" id="checkoutBtn">Continue to checkout <span>→</span></button><a class="continue-link" data-close="" href="shop.html">Continue shopping</a></div>
+</aside><aside aria-label="Wishlist" class="drawer" id="wishlistDrawer">
+<div class="drawer-head"><div><div class="eyebrow">SAVED FOR LATER</div><h3>Your wishlist</h3></div><button class="close-btn" data-close="">×</button></div>
+<div class="drawer-items" id="wishlistItems"></div>
+</aside><div class="modal" id="productModal">
+<button class="close-btn modal-close" data-close="">×</button>
+<div id="productModalContent"></div>
+</div><div class="modal studio-modal" id="studioModal">
+<button class="close-btn modal-close" data-close="">×</button>
+<div class="studio-content">
+<div class="eyebrow">CRUMB &amp; CRAFT · CUSTOM CAKE STUDIO</div>
+<h2>Let's dream up something <em>sweet.</em></h2>
+<p>Tell us about the cake you're imagining. We'll prepare a design brief for our bakers.</p>
+<form class="studio-form" id="studioForm">
+<div class="studio-live-preview" id="studioLivePreview"><span class="studio-cake-icon">✿</span><div><small>YOUR CAKE IN THE MAKING</small><b id="studioPreviewTitle">Chocolate · 1 kg</b><span id="studioPreviewDetail">A little celebration, made personal.</span></div><span class="studio-preview-sparkle">✧</span></div>
+<label>What is the occasion?<select id="occasion"><option>Birthday</option><option>Wedding</option><option>Anniversary</option><option>Baby shower</option><option>Just because</option></select></label>
+<div class="form-row"><label>Preferred size<select id="cakeSize"><option>0.5 kg</option><option selected="">1 kg</option><option>2 kg</option><option>3 kg</option><option>Custom size</option></select></label><label>Flavour<select id="cakeFlavour"><option>Chocolate</option><option>Vanilla</option><option>Red velvet</option><option>Strawberry</option><option>Butterscotch</option></select></label></div>
+<label>Describe your dream cake<textarea id="cakePrompt" placeholder="A two-tier pastel cake with fresh flowers, a little gold detail and a birthday message..." required="" rows="3"></textarea></label>
+<label>Estimated budget<select id="cakeBudget"><option>Under ₹1,000</option><option>₹1,000 – ₹2,000</option><option>₹2,000 – ₹4,000</option><option>₹4,000+</option></select></label>
+<button class="button button-dark full-width" type="submit">Create my cake brief <span>✧</span></button>
+<small class="form-note">This demo creates a local enquiry preview. AI image generation and real submission will be connected in a later release.</small>
+</form>
+<div class="studio-result hidden" id="studioResult"></div>
+</div>
+</div><div aria-label="Bakery gallery" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" role="dialog">
+<button aria-label="Close gallery" class="close-btn lightbox-close" id="galleryClose">×</button>
+<button aria-label="Previous image" class="lightbox-arrow lightbox-prev" id="galleryPrev">‹</button>
+<img alt="Bakery gallery image" id="lightboxImage" src="">
+<button aria-label="Next image" class="lightbox-arrow lightbox-next" id="galleryNext">›</button>
+</img></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script>
+<script>
+(() => {
+  const form = document.getElementById('ccCakeRequestForm');
+  const feedback = document.getElementById('ccCakeFeedback');
+  if (form && feedback) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const summary = [
+        'Custom cake enquiry',
+        `Occasion: ${data.occasion}`,
+        `Cake type: ${data.cakeType}`,
+        `Flavour: ${data.flavour}`,
+        `Size / servings: ${data.size}`,
+        `Design / theme: ${data.design || 'Not specified'}`,
+        `Special instructions: ${data.instructions || 'Not specified'}`
+      ].join('\\n');
+      const mailto = `mailto:hello@crumbandcraft.com?subject=${encodeURIComponent('Custom Cake Quote Request')}&body=${encodeURIComponent(summary)}`;
+      feedback.hidden = false;
+      feedback.innerHTML = '<strong>Your cake brief is ready.</strong><p>Nothing has been sent yet. Use the button below to open your email app and send this enquiry to the bakery.</p><a class="cc-email-handoff" href="' + mailto + '">Continue by Email ↗</a>';
+      feedback.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});
+    });
+  }
+
+  const track = document.getElementById('ccInspirationTrack');
+  const prev = document.getElementById('ccInspirationPrev');
+  const next = document.getElementById('ccInspirationNext');
+  const scrollByCard = direction => {
+    if (!track) return;
+    const card = track.querySelector('.cc-inspiration-card');
+    const gap = 16;
+    track.scrollBy({left: direction * ((card?.getBoundingClientRect().width || 190) + gap), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  };
+  prev?.addEventListener('click', () => scrollByCard(-1));
+  next?.addEventListener('click', () => scrollByCard(1));
+})();
+</script>
+</body>
+</html>

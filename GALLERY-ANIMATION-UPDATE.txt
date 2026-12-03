@@ -1,0 +1,20 @@
+CRUMB & CRAFT — Fresh from our kitchen gallery update
+
+Modified files:
+- styles.css: gallery-only responsive reference composition and the existing gallery reveal/hover motion.
+- app.js: one-time IntersectionObserver for the homepage #gallery only.
+
+The existing index.html, four gallery images, captions, CTA destination and lightbox interactions are unchanged.
+
+Desktop composition:
+- Large bread card on the left.
+- Chocolate cake above cookies in the centre.
+- Tall croissant card on the right.
+- Heading and description on the left, Explore link on the right.
+
+Responsive layout:
+- Tablet uses a balanced two-column arrangement.
+- Mobile keeps the cards compact and readable.
+
+No floating petals, particles, ribbons or new background animations were added.
+No other section, page, navbar, footer, theme variable or global component was changed.
